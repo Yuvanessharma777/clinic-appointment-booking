@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About and Contact | MediNest</title>
+<meta name="description" content="About the MediNest demonstration clinic, its facilities, hours and contact form.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('medinest.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..750&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='11' fill='%232563EB'/><path d='M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z' fill='white'/></svg>">
+</head>
+<body>
+<div id="header"></div>
+<main id="main">
+
+<div class="wrap">
+  <header class="page-head split"><div><h1>Care that starts before you arrive</h1></div>
+    <div><h2 style="font-size:1.4rem">About MediNest</h2><p class="muted">MediNest is a fictional neighbourhood clinic created to show how booking can work well online. It brings nine departments together, so a family can arrange different kinds of care in one place.</p></div></header>
+  <div class="pair">
+    <article><h2>Our mission</h2><p>To make seeing a doctor straightforward, with clear fees, honest availability and no guesswork.</p></article>
+    <article><h2>Our vision</h2><p>A community where nobody puts off a check-up because booking it felt like too much work.</p></article>
+  </div>
+  <section class="section why" style="padding-inline:0">
+    <div><h2>Why choose us</h2></div>
+    <ul class="why-list">
+      <li><h3>Nine departments, one record</h3><p>See all your visits together.</p></li>
+      <li><h3>Time to be heard</h3><p>Half-hour slots leave room for questions.</p></li>
+      <li><h3>Plain language</h3><p>Diagnoses and next steps explained without jargon.</p></li>
+    </ul>
+  </section>
+  <section><h2>Our healthcare approach</h2>
+    <div class="band" style="border-radius:var(--r-l);padding:36px"><ol class="steps">
+      <li><h3>Listen</h3><p>Start with your symptoms, history and worries.</p></li>
+      <li><h3>Examine</h3><p>Order only the tests that will change a decision.</p></li>
+      <li><h3>Explain</h3><p>Agree a plan you understand and can follow.</p></li>
+      <li><h3>Follow up</h3><p>Check progress and adjust where needed.</p></li>
+    </ol></div>
+  </section>
+  <section class="section"><h2>Clinic facilities</h2>
+    <ul class="facilities">
+      <li><b>Consultation rooms</b>Private, quiet rooms for every department.</li>
+      <li><b>Diagnostic laboratory</b>Routine blood and urine tests on site.</li>
+      <li><b>Pharmacy counter</b>Collect prescriptions before you leave.</li>
+      <li><b>Children's waiting area</b>A calmer space for young patients.</li>
+      <li><b>Step-free access</b>Ramps, a lift and accessible restrooms.</li>
+      <li><b>Dental and eye suites</b>Dedicated equipment for examinations.</li>
+    </ul>
+  </section>
+  <section><h2>Meet the medical team</h2><p class="muted">Twelve fictional specialists across nine departments.</p><div class="team" id="team"></div><a class="btn btn-ghost" href="doctors.html">View full profiles</a></section>
+  <section class="section split">
+    <div><h2>Contact information</h2>
+      <dl class="rows"><div><dt>Address</dt><dd>12 Example Road, Demo City</dd></div><div><dt>Phone</dt><dd>+91 00000 00000</dd></div><div><dt>Email</dt><dd>hello@medinest.example</dd></div></dl>
+      <p class="muted" style="margin-top:10px">These are placeholder details and will not reach anyone.</p>
+      <h2 style="margin-top:36px">Opening hours</h2><dl class="rows" id="hours"></dl></div>
+    <div class="panel"><h2>Contact form</h2><p class="muted">Demo only: your message is checked but not sent or stored.</p><form id="contact" novalidate></form></div>
+  </section>
+</div>
+</main>
+<div id="footer"></div>
+<noscript><p style="padding:20px">MediNest needs JavaScript to run.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/about.js"></script>
+</body>
+</html>

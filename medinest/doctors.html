@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Doctors | MediNest</title>
+<meta name="description" content="Search, filter and compare MediNest demonstration doctors.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('medinest.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..750&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='11' fill='%232563EB'/><path d='M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z' fill='white'/></svg>">
+</head>
+<body>
+<div id="header"></div>
+<main id="main">
+
+<div class="wrap">
+  <header class="page-head"><h1>Find your doctor</h1><p class="lead">Search by name, narrow by specialization and compare experience and fees.</p></header>
+  <form class="toolbar" id="filters" role="search" onsubmit="return false">
+    <div><label for="q">Doctor name</label><input id="q" type="search" placeholder="e.g. Meera" autocomplete="off"></div>
+    <div><label for="spec">Specialization</label><select id="spec"><option value="">All specializations</option></select></div>
+    <div><label for="avail">Availability</label><select id="avail"><option value="">Any</option><option value="today">Available today</option><option value="later">Available later</option><option value="leave">On leave or full</option></select></div>
+    <div><label for="sort">Sort by</label><select id="sort"><option value="">Recommended</option><option value="exp">Most experienced</option><option value="feeLow">Fee: low to high</option><option value="feeHigh">Fee: high to low</option></select></div>
+  </form>
+  <div class="result-line"><span class="muted" id="count" aria-live="polite"></span><button class="btn btn-ghost btn-sm" id="clear" hidden>Clear filters</button></div>
+  <div class="doc-grid" id="list"></div>
+  <div class="empty" id="none" hidden><h3>No doctors match these filters</h3><p>Try a shorter name or clear the filters.</p></div>
+  <div style="height:80px"></div>
+</div>
+</main>
+<div id="footer"></div>
+<noscript><p style="padding:20px">MediNest needs JavaScript to run.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/doctors.js"></script>
+</body>
+</html>

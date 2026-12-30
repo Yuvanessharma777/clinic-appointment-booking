@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Appointment | MediNest</title>
+<meta name="description" content="Book a demonstration appointment in six steps.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('medinest.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..750&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='11' fill='%232563EB'/><path d='M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z' fill='white'/></svg>">
+</head>
+<body>
+<div id="header"></div>
+<main id="main">
+
+<div class="wrap">
+  <header class="page-head"><h1>Book an appointment</h1><p class="muted">A demonstration booking. No real appointment is made.</p></header>
+  <div class="book-layout">
+    <div>
+      <ol class="progress" id="progress" aria-label="Booking steps"></ol>
+      <section class="panel"><div id="stage"></div>
+        <div class="panel-nav"><button class="btn btn-ghost" id="back">Back</button><button class="btn" id="next">Continue</button></div>
+      </section>
+    </div>
+    <aside class="summary" aria-live="polite"><h3>Your visit</h3><dl class="rows" id="summary"></dl></aside>
+  </div>
+</div>
+</main>
+<div id="footer"></div>
+<noscript><p style="padding:20px">MediNest needs JavaScript to run.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

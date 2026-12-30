@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediNest | Clinic Appointment Booking</title>
+<meta name="description" content="Explore doctors and try booking an appointment with the MediNest demo.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('medinest.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..750&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='11' fill='%232563EB'/><path d='M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7z' fill='white'/></svg>">
+</head>
+<body>
+<div id="header"></div>
+<main id="main">
+
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div><h1>Your Health, Our Priority</h1>
+      <p class="lead">MediNest helps you find the right doctor, pick a time that suits you and keep every appointment in one place.</p>
+      <div class="hero-actions"><a class="btn" href="appointment.html">Book an Appointment</a><a class="btn btn-ghost" href="doctors.html">Find a Doctor</a></div></div>
+    <div class="hero-art"><svg viewBox="0 0 500 440" role="img" aria-label="Illustration of a doctor talking with a patient in a bright clinic room" preserveAspectRatio="xMidYMax slice">
+<rect x="44" y="50" width="150" height="150" rx="16" fill="#fff"/><path d="M119 50v150M44 125h150" stroke="#BFD4FA" stroke-width="6"/><circle cx="158" cy="88" r="17" fill="#FBD277"/>
+<rect x="300" y="66" width="150" height="96" rx="14" fill="#fff"/><path d="M318 118h28l10-24 16 46 12-22h48" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect y="380" width="500" height="60" fill="#C9DBFB"/>
+<path d="M438 380q-6-70 22-104 16 50-6 104zM432 380q-4-48-34-64-6 40 24 64z" fill="#10B981"/><path d="M416 362h52l-8 44h-36z" fill="#1E40AF"/>
+<path d="M70 400V262q0-18 18-18t18 18v82h84v56" fill="none" stroke="#33415C" stroke-width="12" stroke-linejoin="round"/>
+<path d="M98 344q-4-92 50-92t54 92z" fill="#10B981"/><path d="M148 336h82v64" fill="none" stroke="#33415C" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="214" r="34" fill="#C68B62"/><path d="M114 218q-4-44 36-44t38 34q-30-2-44-20-8 22-30 30z" fill="#2B2230"/>
+<path d="M190 280l48 24" stroke="#C68B62" stroke-width="15" stroke-linecap="round"/>
+<path d="M300 400v-70M344 400v-70" stroke="#1E3A8A" stroke-width="28" stroke-linecap="round"/>
+<path d="M266 336l8-92q4-34 48-34t50 34l10 92z" fill="#fff"/><path d="M304 212l18 40 18-40z" fill="#2563EB"/>
+<circle cx="322" cy="172" r="36" fill="#DDA87E"/><path d="M284 176q-8-50 40-50 46 0 38 56-6-30-22-36-22 22-56 30z" fill="#2B2230"/>
+<path d="M300 222q-18 34 0 52M344 222q14 22 6 40" fill="none" stroke="#33415C" stroke-width="4"/><circle cx="302" cy="278" r="7" fill="#33415C"/>
+<path d="M276 256l-20 46 34 8" fill="none" stroke="#E8EEF8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="232" y="282" width="50" height="38" rx="6" fill="#2563EB" transform="rotate(-10 257 301)"/>
+<circle cx="140" cy="212" r="3.500" fill="#2B2230"/><circle cx="163" cy="212" r="3.500" fill="#2B2230"/><circle cx="310" cy="174" r="3.500" fill="#2B2230"/><circle cx="335" cy="174" r="3.500" fill="#2B2230"/>
+<path d="M142 228q10 8 20 0M312 190q10 8 21 0" fill="none" stroke="#7A3B35" stroke-width="3" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="finder">
+    <div><h2>Who can see you soonest?</h2><label for="finderDept" class="skip">Department</label><select id="finderDept" aria-label="Department"></select></div>
+    <div class="finder-result" id="finderResult" aria-live="polite"></div>
+    <a class="btn" id="finderBook" href="appointment.html">Book this slot</a>
+  </div>
+</div></section>
+<section class="section" id="departments"><div class="wrap">
+  <div class="section-head"><div><h2>Medical departments</h2><p>Choose a department to see its doctors.</p></div></div>
+  <div class="dept-grid" id="deptGrid"></div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+  <div class="section-head"><div><h2>Featured doctors</h2><p>Experienced specialists from our demonstration team.</p></div><a class="btn btn-ghost" href="doctors.html">See all doctors</a></div>
+  <div class="doc-grid" id="featured"></div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap why">
+  <div><h2>Why choose MediNest</h2><p class="muted">Booking should be the easiest part of looking after yourself.</p></div>
+  <ul class="why-list">
+    <li><h3>Fees shown up front</h3><p>Every doctor card lists the consultation fee before you book.</p></li>
+    <li><h3>Real-time slot checks</h3><p>A time that is already booked can't be picked again.</p></li>
+    <li><h3>Easy to change your mind</h3><p>Cancel from My Appointments, and the slot opens up again.</p></li>
+    <li><h3>Your details stay with you</h3><p>Everything is saved only in your own browser.</p></li>
+  </ul>
+</div></section>
+<section class="section band"><div class="wrap">
+  <h2 style="margin-bottom:36px">How it works</h2>
+  <ol class="steps">
+    <li><h3>Choose a doctor</h3><p>Pick a department, then the specialist you prefer.</p></li>
+    <li><h3>Pick a time</h3><p>Select an open date and time slot.</p></li>
+    <li><h3>Add your details</h3><p>Tell us who is visiting and why.</p></li>
+    <li><h3>Confirm</h3><p>Review everything and get your booking ID.</p></li>
+  </ol>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><div><h2>What patients say</h2><p>Sample testimonials written for this demonstration, not from real patients.</p></div></div>
+  <div class="quotes">
+    <blockquote class="quote quote-main"><p>I booked my mother's heart check-up during a tea break. Seeing the fee and free slots together made it simple.</p><footer>Divya S.<span>Sample patient, Cardiology</span></footer></blockquote>
+    <blockquote class="quote"><p>The steps were clear, and I could check everything before confirming.</p><footer>Imran K.<span>Sample patient, Orthopedics</span></footer></blockquote>
+    <blockquote class="quote"><p>Cancelling took two clicks, and the record stayed there for reference.</p><footer>Sneha R.<span>Sample patient, Dentistry</span></footer></blockquote>
+  </div>
+</div></section>
+</main>
+<div id="footer"></div>
+<noscript><p style="padding:20px">MediNest needs JavaScript to run.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
